@@ -109,7 +109,7 @@ export default function TestScreen({ onDone }: TestScreenProps) {
               marginTop: 16,
               color: colors.textLight,
               fontSize: 15,
-              fontFamily: FONTS.medium, fontWeight: '500',
+              fontFamily: FONTS.medium,
             }}
           >
             Загружаем задачи...
@@ -183,7 +183,7 @@ export default function TestScreen({ onDone }: TestScreenProps) {
             <Text
               style={{
                 color: result.is_correct ? colors.success : colors.danger,
-                fontFamily: FONTS.bold, fontWeight: '700',
+                fontFamily: FONTS.medium,
                 fontSize: 14,
                 textAlign: 'center',
               }}

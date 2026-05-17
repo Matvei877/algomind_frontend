@@ -81,14 +81,14 @@ const s = StyleSheet.create({
   },
   topTitle: {
     fontSize: 28,
-    fontFamily: FONTS.bold, fontWeight: '700',
+    fontFamily: FONTS.medium,
     color: colors.text,
     letterSpacing: -0.5,
   },
   topSubtitle: {
     fontSize: 13,
     color: colors.textLight,
-    fontFamily: FONTS.medium, fontWeight: '500',
+    fontFamily: FONTS.book,
   },
 
   header: {
@@ -113,7 +113,7 @@ const s = StyleSheet.create({
   btnText: {
     color: colors.text,
     fontSize: 16,
-    fontFamily: FONTS.bold, fontWeight: '700',
+    fontFamily: FONTS.medium,
     letterSpacing: 0.2,
   },
   btnOutline: {
@@ -126,7 +126,7 @@ const s = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  btnOutlineText: { color: colors.text, fontSize: 16, fontFamily: FONTS.bold, fontWeight: '700' },
+  btnOutlineText: { color: colors.text, fontSize: 16, fontFamily: FONTS.medium },
   btnFlex: { flex: 1 },
   btnRow: { flexDirection: 'row', marginHorizontal: 16, marginTop: 20, gap: 10 },
   mt: { marginHorizontal: 16, marginTop: 20 },
@@ -142,7 +142,7 @@ const s = StyleSheet.create({
 
   label: {
     fontSize: 12,
-    fontFamily: FONTS.bold, fontWeight: '700',
+    fontFamily: FONTS.medium,
     color: colors.textSecondary,
     textTransform: 'uppercase',
     marginBottom: 8,
@@ -167,7 +167,7 @@ const s = StyleSheet.create({
   },
 
   badge: { marginTop: 12, padding: 14, borderRadius: 12 },
-  badgeText: { color: colors.text, fontFamily: FONTS.bold, fontWeight: '700', fontSize: 14, textAlign: 'center' },
+  badgeText: { color: colors.text, fontFamily: FONTS.medium, fontSize: 14, textAlign: 'center' },
 
   explanationBox: {
     backgroundColor: colors.surfaceSecondary,
@@ -179,7 +179,7 @@ const s = StyleSheet.create({
   },
   explanationTitle: {
     fontSize: 14,
-    fontFamily: FONTS.bold, fontWeight: '700',
+    fontFamily: FONTS.medium,
     color: colors.text,
     marginBottom: 8,
   },
@@ -200,13 +200,13 @@ const s = StyleSheet.create({
   stepText: {
     marginLeft: 12,
     fontSize: 14,
-    fontFamily: FONTS.medium, fontWeight: '600',
+    fontFamily: FONTS.book,
     color: colors.textLight,
   },
 
   qTitle: {
     fontSize: 22,
-    fontFamily: FONTS.bold, fontWeight: '700',
+    fontFamily: FONTS.medium,
     color: colors.text,
     marginHorizontal: 20,
     marginTop: 8,
@@ -242,8 +242,8 @@ const s = StyleSheet.create({
   },
   radioOn: { borderColor: colors.primaryDark },
   radioDot: { width: 12, height: 12, borderRadius: 6, backgroundColor: colors.primaryDark },
-  optLabel: { fontSize: 15, color: colors.text, flex: 1, fontFamily: FONTS.medium, fontWeight: '500' },
-  optLabelSel: { color: colors.text, fontFamily: FONTS.bold, fontWeight: '700' },
+  optLabel: { fontSize: 15, color: colors.text, flex: 1, fontFamily: FONTS.medium },
+  optLabelSel: { color: colors.text, fontFamily: FONTS.medium },
 
   chatBox: {
     backgroundColor: colors.surface,
@@ -255,7 +255,7 @@ const s = StyleSheet.create({
   },
   chatTitle: {
     fontSize: 14,
-    fontFamily: FONTS.bold, fontWeight: '700',
+    fontFamily: FONTS.medium,
     color: colors.text,
     marginBottom: 12,
   },
@@ -311,35 +311,41 @@ const s = StyleSheet.create({
     justifyContent: 'center',
   },
   sendOff: { backgroundColor: colors.textLight },
-  sendBtnText: { color: colors.white, fontSize: 18, fontFamily: FONTS.bold, fontWeight: '700' },
+  sendBtnText: { color: colors.white, fontSize: 18, fontFamily: FONTS.medium },
 
   // Tab bar — floating dark pill (SmartTutor signature)
   tabBar: {
     flexDirection: 'row',
+    alignItems: 'center',
     backgroundColor: colors.dark,
     position: 'absolute',
     alignSelf: 'center',
     bottom: Platform.OS === 'ios' ? 28 : 16,
-    borderRadius: 32,
-    paddingHorizontal: 20,
-    paddingVertical: 10,
-    gap: 8,
+    borderRadius: 40,
+    height: 84,
+    paddingHorizontal: 28,
+    gap: 14,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.18,
     shadowRadius: 20,
     elevation: 10,
   },
-  tabBtn: { alignItems: 'center', paddingVertical: 6, paddingHorizontal: 28 },
+  tabBtn: {
+    width: 76,
+    height: 76,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   tabIcon: { fontSize: 22, opacity: 0.55, color: colors.white },
   tabIconActive: { opacity: 1 },
   tabLabel: {
     fontSize: 10,
     color: 'rgba(255,255,255,0.6)',
     marginTop: 2,
-    fontFamily: FONTS.medium, fontWeight: '600',
+    fontFamily: FONTS.book,
   },
-  tabLabelActive: { color: colors.white, fontFamily: FONTS.bold, fontWeight: '700' },
+  tabLabelActive: { color: colors.white, fontFamily: FONTS.medium },
 
   listPad: { paddingHorizontal: 16, paddingTop: 12 },
   topic: {
@@ -362,7 +368,7 @@ const s = StyleSheet.create({
   },
   topicTitle: {
     fontSize: 15,
-    fontFamily: FONTS.bold, fontWeight: '700',
+    fontFamily: FONTS.medium,
     color: colors.text,
     lineHeight: 20,
   },
@@ -374,7 +380,7 @@ const s = StyleSheet.create({
   arrowTxt: {
     color: colors.textLight,
     fontSize: 16,
-    fontFamily: FONTS.bold, fontWeight: '700',
+    fontFamily: FONTS.medium,
   },
 
   probListItem: {
@@ -403,7 +409,7 @@ const s = StyleSheet.create({
   probNumText: {
     color: colors.text,
     fontSize: 13,
-    fontFamily: FONTS.bold, fontWeight: '700',
+    fontFamily: FONTS.medium,
   },
   probNumTextSolved: { color: colors.text },
   probListItemText: {
@@ -416,7 +422,7 @@ const s = StyleSheet.create({
     fontSize: 22,
     color: colors.textLight,
     marginLeft: 8,
-    fontFamily: FONTS.light, fontWeight: '300',
+    fontFamily: FONTS.book,
   },
 
   problemTopBar: {
@@ -432,11 +438,11 @@ const s = StyleSheet.create({
   backBtnText: {
     fontSize: 16,
     color: colors.text,
-    fontFamily: FONTS.medium, fontWeight: '600',
+    fontFamily: FONTS.medium,
   },
   problemTitle: {
     fontSize: 16,
-    fontFamily: FONTS.bold, fontWeight: '700',
+    fontFamily: FONTS.medium,
     color: colors.text,
     letterSpacing: -0.3,
   },
@@ -463,7 +469,7 @@ const s = StyleSheet.create({
   },
   problemDotText: {
     fontSize: 13,
-    fontFamily: FONTS.bold, fontWeight: '700',
+    fontFamily: FONTS.medium,
     color: colors.textLight,
   },
   problemDotTextActive: { color: colors.white },
@@ -472,7 +478,7 @@ const s = StyleSheet.create({
   logo: { fontSize: 64, marginBottom: 16 },
   title: {
     fontSize: 32,
-    fontFamily: FONTS.bold, fontWeight: '700',
+    fontFamily: FONTS.medium,
     color: colors.text,
     marginBottom: 8,
     letterSpacing: -0.5,
@@ -498,11 +504,11 @@ const s = StyleSheet.create({
     fontSize: 14,
     color: colors.textLight,
     marginBottom: 8,
-    fontFamily: FONTS.medium, fontWeight: '500',
+    fontFamily: FONTS.book,
   },
   gradeValue: {
     fontSize: 56,
-    fontFamily: FONTS.bold, fontWeight: '700',
+    fontFamily: FONTS.medium,
     letterSpacing: -2,
     color: colors.text,
   },
@@ -510,7 +516,7 @@ const s = StyleSheet.create({
     fontSize: 13,
     color: colors.textLight,
     marginTop: 8,
-    fontFamily: FONTS.medium, fontWeight: '500',
+    fontFamily: FONTS.book,
   },
   row: {
     flexDirection: 'row',
@@ -524,17 +530,17 @@ const s = StyleSheet.create({
   rowText: {
     fontSize: 15,
     color: colors.textSecondary,
-    fontFamily: FONTS.medium, fontWeight: '500',
+    fontFamily: FONTS.book,
   },
   rowValue: {
     fontSize: 15,
-    fontFamily: FONTS.bold, fontWeight: '700',
+    fontFamily: FONTS.medium,
     color: colors.text,
   },
 
   sectionTitle: {
     fontSize: 22,
-    fontFamily: FONTS.bold, fontWeight: '700',
+    fontFamily: FONTS.medium,
     color: colors.text,
     marginBottom: 8,
     letterSpacing: -0.5,
@@ -549,7 +555,7 @@ const s = StyleSheet.create({
   gradientHeaderText: {
     color: colors.text,
     fontSize: 28,
-    fontFamily: FONTS.bold, fontWeight: '700',
+    fontFamily: FONTS.medium,
     letterSpacing: -0.5,
   },
   gradientHeaderSub: {

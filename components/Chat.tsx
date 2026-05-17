@@ -8,6 +8,8 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import s, { colors } from '../styles/theme';
+import { FONTS } from '../styles/fonts';
+import Icon from './Icon';
 import { sendChatMessage, Problem } from '../services/api';
 
 interface ChatProps {
@@ -61,7 +63,7 @@ export default function Chat({ problem }: ChatProps) {
             marginRight: 8,
           }}
         >
-          <Text style={{ fontSize: 14 }}>🤖</Text>
+          <Icon name="paper-plane" size={14} color={colors.primaryDark} />
         </View>
         <Text style={s.chatTitle}>ИИ-помощник</Text>
       </View>
@@ -103,7 +105,9 @@ export default function Chat({ problem }: ChatProps) {
           onPress={send}
           disabled={!input.trim() || loading}
         >
-          <Text style={s.sendBtnText}>↑</Text>
+          <Text style={{ color: colors.white, fontSize: 16, lineHeight: 18, fontFamily: FONTS.medium, marginTop: -1 }}>
+            ↑
+          </Text>
         </TouchableOpacity>
       </View>
     </View>

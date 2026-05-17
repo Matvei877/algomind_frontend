@@ -3,15 +3,16 @@ import { View, Text, ScrollView, Animated, Easing, Pressable } from 'react-nativ
 import { StatusBar } from 'expo-status-bar';
 import s, { colors } from '../styles/theme';
 import { FONTS } from '../styles/fonts';
+import Icon, { IconName } from '../components/Icon';
 
 interface StartScreenProps {
   onStart: () => void;
 }
 
-const FEATURES = [
-  { emoji: '📝', title: 'Все задачи ОГЭ', sub: 'Полная база заданий с разбором' },
-  { emoji: '🤖', title: 'ИИ-помощник', sub: 'Подскажет решение в любой момент' },
-  { emoji: '📊', title: 'Прогресс', sub: 'Отслеживай свою подготовку' },
+const FEATURES: { icon: IconName; title: string; sub: string }[] = [
+  { icon: 'book', title: 'Все задачи ОГЭ', sub: 'Полная база заданий с разбором' },
+  { icon: 'paper-plane', title: 'ИИ-помощник', sub: 'Подскажет решение в любой момент' },
+  { icon: 'chart', title: 'Прогресс', sub: 'Отслеживай свою подготовку' },
 ];
 
 export default function StartScreen({ onStart }: StartScreenProps) {
@@ -42,28 +43,28 @@ export default function StartScreen({ onStart }: StartScreenProps) {
               shadowOpacity: 0.12, shadowRadius: 10, elevation: 4,
             }}
           >
-            <Text style={{ fontSize: 18, fontFamily: FONTS.bold, fontWeight: '700', color: colors.text }}>A</Text>
+            <Text style={{ fontSize: 18, fontFamily: FONTS.medium, color: colors.text }}>A</Text>
           </View>
-          <Text style={{ fontSize: 20, fontFamily: FONTS.bold, fontWeight: '700', color: colors.text, letterSpacing: -0.3 }}>AlgoMind</Text>
+          <Text style={{ fontSize: 20, fontFamily: FONTS.medium, color: colors.text, letterSpacing: -0.3 }}>AlgoMind</Text>
         </View>
 
         {/* Hero text */}
-        <Text style={{ fontSize: 40, fontFamily: FONTS.bold, fontWeight: '700', color: colors.text, letterSpacing: -1, lineHeight: 46 }}>
+        <Text style={{ fontSize: 40, fontFamily: FONTS.medium, color: colors.text, letterSpacing: -1, lineHeight: 46 }}>
           Подготовка{'\n'}к <Text style={{ color: colors.primaryDark }}>ОГЭ по{'\n'}информатике</Text>
         </Text>
-        <Text style={{ fontSize: 16, color: colors.textSecondary, marginTop: 16, lineHeight: 24, fontFamily: FONTS.medium, fontWeight: '500' }}>
+        <Text style={{ fontSize: 16, color: colors.textSecondary, marginTop: 16, lineHeight: 24, fontFamily: FONTS.medium }}>
           Решай задачи, получай объяснения от ИИ и отслеживай свой прогресс.
         </Text>
 
         {/* Stats row */}
         <View style={{ flexDirection: 'row', gap: 28, marginTop: 28, marginBottom: 36 }}>
           <View>
-            <Text style={{ fontSize: 28, fontFamily: FONTS.bold, fontWeight: '700', color: colors.primaryDark, letterSpacing: -1 }}>30+</Text>
-            <Text style={{ fontSize: 12, color: colors.textLight, fontFamily: FONTS.medium, fontWeight: '600' }}>задач ОГЭ</Text>
+            <Text style={{ fontSize: 28, fontFamily: FONTS.medium, color: colors.primaryDark, letterSpacing: -1 }}>30+</Text>
+            <Text style={{ fontSize: 12, color: colors.textLight, fontFamily: FONTS.medium }}>задач ОГЭ</Text>
           </View>
           <View>
-            <Text style={{ fontSize: 28, fontFamily: FONTS.bold, fontWeight: '700', color: colors.primaryDark, letterSpacing: -1 }}>24/7</Text>
-            <Text style={{ fontSize: 12, color: colors.textLight, fontFamily: FONTS.medium, fontWeight: '600' }}>ИИ-помощник</Text>
+            <Text style={{ fontSize: 28, fontFamily: FONTS.medium, color: colors.primaryDark, letterSpacing: -1 }}>24/7</Text>
+            <Text style={{ fontSize: 12, color: colors.textLight, fontFamily: FONTS.medium }}>ИИ-помощник</Text>
           </View>
         </View>
 
@@ -93,10 +94,10 @@ export default function StartScreen({ onStart }: StartScreenProps) {
                   marginRight: 14,
                 }}
               >
-                <Text style={{ fontSize: 22 }}>{f.emoji}</Text>
+                <Icon name={f.icon} size={22} color={colors.primaryDark} />
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 15, fontFamily: FONTS.bold, fontWeight: '700', color: colors.text }}>{f.title}</Text>
+                <Text style={{ fontSize: 15, fontFamily: FONTS.medium, color: colors.text }}>{f.title}</Text>
                 <Text style={{ fontSize: 13, color: colors.textLight, marginTop: 2 }}>{f.sub}</Text>
               </View>
             </View>
@@ -112,7 +113,7 @@ export default function StartScreen({ onStart }: StartScreenProps) {
             <Text style={[s.btnText, { fontSize: 17 }]}>Начать обучение</Text>
           </Animated.View>
         </Pressable>
-        <Text style={{ fontSize: 12, color: colors.textLight, textAlign: 'center', marginTop: 14, fontFamily: FONTS.medium, fontWeight: '500' }}>
+        <Text style={{ fontSize: 12, color: colors.textLight, textAlign: 'center', marginTop: 14, fontFamily: FONTS.medium }}>
           Это займёт около 2 минут
         </Text>
       </ScrollView>

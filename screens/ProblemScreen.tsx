@@ -6,6 +6,7 @@ if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental
 }
 import s, { colors } from '../styles/theme';
 import { FONTS } from '../styles/fonts';
+import Icon from '../components/Icon';
 import Chat from '../components/Chat';
 import { checkAnswer, Problem, CheckResult } from '../services/api';
 
@@ -82,9 +83,9 @@ export default function ProblemScreen({
             shadowOpacity: 0.05, shadowRadius: 6, elevation: 2,
           }}
         >
-          <Text style={{ fontSize: 20, color: colors.text, fontFamily: FONTS.bold, fontWeight: '700' }}>‹</Text>
+          <Icon name="chevron-down" size={16} color={colors.text} style={{ transform: [{ rotate: '90deg' }] }} />
         </TouchableOpacity>
-        <Text style={{ fontSize: 16, fontFamily: FONTS.bold, fontWeight: '700', color: colors.text, letterSpacing: -0.3 }}>
+        <Text style={{ fontSize: 16, fontFamily: FONTS.medium, color: colors.text, letterSpacing: -0.3 }}>
           Задание №{p.topic}
         </Text>
         <View style={{ width: 40 }} />
@@ -107,7 +108,7 @@ export default function ProblemScreen({
                 elevation: 2,
               }}
             >
-              <Text style={{ fontSize: 11, fontFamily: FONTS.bold, fontWeight: '700', color: colors.textLight, marginBottom: 10, textTransform: 'uppercase', letterSpacing: 0.8 }}>
+              <Text style={{ fontSize: 11, fontFamily: FONTS.medium, color: colors.textLight, marginBottom: 10, textTransform: 'uppercase', letterSpacing: 0.8 }}>
                 Задачи темы
               </Text>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
@@ -124,12 +125,16 @@ export default function ProblemScreen({
                         alignItems: 'center', justifyContent: 'center',
                       }}
                     >
-                      <Text style={{
-                        fontSize: 13, fontFamily: FONTS.bold, fontWeight: '700',
-                        color: active ? colors.white : colors.text,
-                      }}>
-                        {solved && !active ? '✓' : i + 1}
-                      </Text>
+                      {solved && !active ? (
+                        <Icon name="check" size={14} color={colors.text} />
+                      ) : (
+                        <Text style={{
+                          fontSize: 13, fontFamily: FONTS.medium,
+                          color: active ? colors.white : colors.text,
+                        }}>
+                          {i + 1}
+                        </Text>
+                      )}
                     </TouchableOpacity>
                   );
                 })}
@@ -162,20 +167,24 @@ export default function ProblemScreen({
                     borderRadius: 12,
                   }}
                 >
-                  <Text style={{ fontSize: 12, fontFamily: FONTS.bold, fontWeight: '700', color: colors.text }}>
+                  <Text style={{ fontSize: 12, fontFamily: FONTS.medium, color: colors.text }}>
                     Задание ОГЭ №{p.topic}
                   </Text>
                 </View>
                 {solvedIds[p.id] && (
                   <View
                     style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      gap: 6,
                       backgroundColor: colors.primary,
                       paddingHorizontal: 12,
                       paddingVertical: 6,
                       borderRadius: 12,
                     }}
                   >
-                    <Text style={{ fontSize: 12, fontFamily: FONTS.bold, fontWeight: '700', color: colors.text }}>Решено ✓</Text>
+                    <Icon name="check" size={12} color={colors.text} />
+                    <Text style={{ fontSize: 12, fontFamily: FONTS.medium, color: colors.text }}>Решено</Text>
                   </View>
                 )}
               </View>
@@ -184,7 +193,7 @@ export default function ProblemScreen({
                 {p.statement}
               </Text>
 
-              <Text style={{ fontSize: 12, fontFamily: FONTS.bold, fontWeight: '700', color: colors.textLight, marginTop: 18, marginBottom: 8, textTransform: 'uppercase', letterSpacing: 0.6 }}>
+              <Text style={{ fontSize: 12, fontFamily: FONTS.medium, color: colors.textLight, marginTop: 18, marginBottom: 8, textTransform: 'uppercase', letterSpacing: 0.6 }}>
                 Ваш ответ
               </Text>
               <TextInput
@@ -211,7 +220,7 @@ export default function ProblemScreen({
                 >
                   <Text style={{
                     color: result.is_correct ? colors.success : colors.danger,
-                    fontFamily: FONTS.bold, fontWeight: '700',
+                    fontFamily: FONTS.medium,
                     fontSize: 14,
                     textAlign: 'center',
                   }}>
@@ -224,7 +233,7 @@ export default function ProblemScreen({
 
               {result && result.explanation && (
                 <View style={{ backgroundColor: colors.surfaceSecondary, padding: 16, borderRadius: 14, borderLeftWidth: 4, borderLeftColor: col.stripe, marginTop: 12 }}>
-                  <Text style={{ fontSize: 14, fontFamily: FONTS.bold, fontWeight: '700', color: colors.text, marginBottom: 8 }}>
+                  <Text style={{ fontSize: 14, fontFamily: FONTS.medium, color: colors.text, marginBottom: 8 }}>
                     📖 Разбор решения
                   </Text>
                   <Text style={{ fontSize: 14, lineHeight: 22, color: colors.textSecondary }}>
@@ -280,7 +289,7 @@ export default function ProblemScreen({
                   onPress={() => goTo(idx + 1)}
                   activeOpacity={0.85}
                 >
-                  <Text style={{ color: colors.white, fontSize: 15, fontFamily: FONTS.bold, fontWeight: '700' }}>След. →</Text>
+                  <Text style={{ color: colors.white, fontSize: 15, fontFamily: FONTS.medium }}>След. →</Text>
                 </TouchableOpacity>
               )}
             </View>

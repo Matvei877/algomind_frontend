@@ -43,12 +43,8 @@ function applyDefaultFont() {
 
 export default function App() {
   const [fontsLoaded] = useFonts({
-    'Stolzl-Thin': require('./assets/fonts/Stolzl-Thin.otf'),
-    'Stolzl-Light': require('./assets/fonts/Stolzl-Light.otf'),
     'Stolzl-Book': require('./assets/fonts/Stolzl-Book.otf'),
-    'Stolzl-Regular': require('./assets/fonts/Stolzl-Regular.otf'),
     'Stolzl-Medium': require('./assets/fonts/Stolzl-Medium.otf'),
-    'Stolzl-Bold': require('./assets/fonts/Stolzl-Bold.otf'),
   });
 
   if (fontsLoaded) applyDefaultFont();

@@ -14,6 +14,7 @@ import {
 } from 'react-native';
 import s, { colors } from '../styles/theme';
 import { FONTS } from '../styles/fonts';
+import Icon, { TOPIC_ICONS } from '../components/Icon';
 import { fetchTopicsAndProblems, Problem } from '../services/api';
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
@@ -68,7 +69,7 @@ export default function HomeScreen({ onProblemOpen, solvedIds }: HomeScreenProps
       <View style={s.bg}>
         <View style={s.center}>
           <ActivityIndicator size="large" color={colors.primaryDark} />
-          <Text style={{ marginTop: 16, color: colors.textLight, fontSize: 15, fontFamily: FONTS.medium, fontWeight: '500' }}>
+          <Text style={{ marginTop: 16, color: colors.textLight, fontSize: 15, fontFamily: FONTS.medium }}>
             Загружаем задачи...
           </Text>
         </View>
@@ -112,7 +113,7 @@ export default function HomeScreen({ onProblemOpen, solvedIds }: HomeScreenProps
             shadowOpacity: 0.1, shadowRadius: 10, elevation: 4,
           }}
         >
-          <Text style={{ fontSize: 16, fontFamily: FONTS.bold, fontWeight: '700', color: colors.text }}>{percent}%</Text>
+          <Text style={{ fontSize: 16, fontFamily: FONTS.medium, color: colors.text }}>{percent}%</Text>
         </View>
       </View>
 
@@ -128,10 +129,10 @@ export default function HomeScreen({ onProblemOpen, solvedIds }: HomeScreenProps
         </ScrollView>
 
         <View style={{ paddingHorizontal: 20, marginBottom: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Text style={{ fontSize: 18, fontFamily: FONTS.bold, fontWeight: '700', color: colors.text, letterSpacing: -0.3 }}>
+          <Text style={{ fontSize: 18, fontFamily: FONTS.medium, color: colors.text, letterSpacing: -0.3 }}>
             Темы ОГЭ
           </Text>
-          <Text style={{ fontSize: 13, color: colors.textLight, fontFamily: FONTS.medium, fontWeight: '600' }}>
+          <Text style={{ fontSize: 13, color: colors.textLight, fontFamily: FONTS.medium }}>
             {topicsCount} тем
           </Text>
         </View>
@@ -174,10 +175,14 @@ export default function HomeScreen({ onProblemOpen, solvedIds }: HomeScreenProps
                             marginRight: 14,
                           }}
                         >
-                          <Text style={{ fontSize: 22 }}>{t?.emoji || '📋'}</Text>
+                          <Icon
+                            name={TOPIC_ICONS[tid] || 'topic-text'}
+                            size={22}
+                            color={allSolved ? colors.primaryDark : colors.textSecondary}
+                          />
                         </View>
                         <View style={{ flex: 1 }}>
-                          <Text style={{ fontSize: 15, fontFamily: FONTS.bold, fontWeight: '700', color: colors.text, marginBottom: 4 }}>
+                          <Text style={{ fontSize: 15, fontFamily: FONTS.medium, color: colors.text, marginBottom: 4 }}>
                             Задание №{tid}
                           </Text>
                           <Text style={{ fontSize: 13, color: colors.textLight, marginBottom: 8 }} numberOfLines={1}>
@@ -190,7 +195,7 @@ export default function HomeScreen({ onProblemOpen, solvedIds }: HomeScreenProps
                                 color={allSolved ? colors.primaryDark : colors.textLight}
                               />
                             </View>
-                            <Text style={{ fontSize: 12, fontFamily: FONTS.bold, fontWeight: '700', color: colors.textSecondary, minWidth: 38, textAlign: 'right' }}>
+                            <Text style={{ fontSize: 12, fontFamily: FONTS.medium, color: colors.textSecondary, minWidth: 38, textAlign: 'right' }}>
                               {solvedInTopic}/{probs.length}
                             </Text>
                           </View>
@@ -231,14 +236,18 @@ export default function HomeScreen({ onProblemOpen, solvedIds }: HomeScreenProps
                                     marginRight: 12,
                                   }}
                                 >
-                                  <Text style={{ fontSize: 13, fontFamily: FONTS.bold, fontWeight: '700', color: colors.text }}>
-                                    {solved ? '✓' : i + 1}
-                                  </Text>
+                                  {solved ? (
+                                    <Icon name="check" size={14} color={colors.text} />
+                                  ) : (
+                                    <Text style={{ fontSize: 13, fontFamily: FONTS.medium, color: colors.text }}>
+                                      {i + 1}
+                                    </Text>
+                                  )}
                                 </View>
                                 <Text style={{ flex: 1, fontSize: 13, color: colors.textSecondary, lineHeight: 18 }} numberOfLines={2}>
                                   {p.statement}
                                 </Text>
-                                <Text style={{ fontSize: 18, color: colors.textLight, marginLeft: 8 }}>›</Text>
+                                <Icon name="chevron-down" size={14} color={colors.textLight} style={{ marginLeft: 8, transform: [{ rotate: '-90deg' }] }} />
                               </View>
                             </View>
                           </AnimatedRow>
@@ -277,16 +286,12 @@ function AnimatedChevron({ open }: { open: boolean }) {
       useNativeDriver: true,
     }).start();
   }, [open, rot]);
-  const rotate = rot.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '90deg'] });
+  // chevron-down already points down (0deg = closed). Rotate 180° when open.
+  const rotate = rot.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '180deg'] });
   return (
-    <Animated.Text
-      style={{
-        fontSize: 18, color: colors.textLight, marginLeft: 10, fontFamily: FONTS.medium, fontWeight: '600',
-        transform: [{ rotate }],
-      }}
-    >
-      ›
-    </Animated.Text>
+    <Animated.View style={{ marginLeft: 10, transform: [{ rotate }] }}>
+      <Icon name="chevron-down" size={16} color={colors.textLight} />
+    </Animated.View>
   );
 }
 
@@ -320,9 +325,9 @@ function StatCard({ label, value, sub, accent }: { label: string; value: string;
         elevation: 2,
       }}
     >
-      <Text style={{ fontSize: 12, color: colors.textSecondary, fontFamily: FONTS.medium, fontWeight: '600', marginBottom: 4 }}>{label}</Text>
-      <Text style={{ fontSize: 26, fontFamily: FONTS.bold, fontWeight: '700', color: colors.text, letterSpacing: -0.8 }}>{value}</Text>
-      {sub ? <Text style={{ fontSize: 11, color: colors.textLight, fontFamily: FONTS.medium, fontWeight: '500', marginTop: 2 }}>{sub}</Text> : null}
+      <Text style={{ fontSize: 12, color: colors.textSecondary, fontFamily: FONTS.medium, marginBottom: 4 }}>{label}</Text>
+      <Text style={{ fontSize: 26, fontFamily: FONTS.medium, color: colors.text, letterSpacing: -0.8 }}>{value}</Text>
+      {sub ? <Text style={{ fontSize: 11, color: colors.textLight, fontFamily: FONTS.medium, marginTop: 2 }}>{sub}</Text> : null}
     </View>
   );
 }

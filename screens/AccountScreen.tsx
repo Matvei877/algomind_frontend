@@ -2,6 +2,7 @@ import React, { useRef, useEffect } from 'react';
 import { View, Text, ScrollView, Animated, Easing } from 'react-native';
 import s, { colors } from '../styles/theme';
 import { FONTS } from '../styles/fonts';
+import Icon, { IconName } from '../components/Icon';
 
 interface AccountScreenProps {
   answers?: { readiness?: string; target_score?: string } | null;
@@ -59,7 +60,7 @@ export default function AccountScreen({ answers, solvedIds, auth }: AccountScree
               shadowOpacity: 0.1, shadowRadius: 10, elevation: 4,
             }}
           >
-            <Text style={{ fontSize: 22, fontFamily: FONTS.bold, fontWeight: '700', color: colors.text }}>
+            <Text style={{ fontSize: 22, fontFamily: FONTS.medium, color: colors.text }}>
               {auth.username.charAt(0).toUpperCase()}
             </Text>
           </View>
@@ -94,7 +95,7 @@ export default function AccountScreen({ answers, solvedIds, auth }: AccountScree
               elevation: 3,
             }}
           >
-            <Text style={{ fontSize: 13, color: colors.textLight, fontFamily: FONTS.medium, fontWeight: '600', marginBottom: 10, textTransform: 'uppercase', letterSpacing: 0.8 }}>
+            <Text style={{ fontSize: 13, color: colors.textLight, fontFamily: FONTS.medium, marginBottom: 10, textTransform: 'uppercase', letterSpacing: 0.8 }}>
               Ожидаемая оценка
             </Text>
             <View
@@ -105,9 +106,9 @@ export default function AccountScreen({ answers, solvedIds, auth }: AccountScree
                 marginBottom: 12,
               }}
             >
-              <Text style={{ fontSize: 64, fontFamily: FONTS.bold, fontWeight: '700', color: gradeColor, letterSpacing: -3, lineHeight: 72 }}>{grade}</Text>
+              <Text style={{ fontSize: 64, fontFamily: FONTS.medium, color: gradeColor, letterSpacing: -3, lineHeight: 72 }}>{grade}</Text>
             </View>
-            <Text style={{ fontSize: 14, color: colors.textSecondary, textAlign: 'center', fontFamily: FONTS.medium, fontWeight: '500', lineHeight: 20 }}>
+            <Text style={{ fontSize: 14, color: colors.textSecondary, textAlign: 'center', fontFamily: FONTS.medium, lineHeight: 20 }}>
               {hint}
             </Text>
           </View>
@@ -127,8 +128,8 @@ export default function AccountScreen({ answers, solvedIds, auth }: AccountScree
             }}
           >
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-              <Text style={{ fontSize: 15, fontFamily: FONTS.bold, fontWeight: '700', color: colors.text }}>Прогресс подготовки</Text>
-              <Text style={{ fontSize: 14, fontFamily: FONTS.bold, fontWeight: '700', color: colors.text }}>{progressPct}%</Text>
+              <Text style={{ fontSize: 15, fontFamily: FONTS.medium, color: colors.text }}>Прогресс подготовки</Text>
+              <Text style={{ fontSize: 14, fontFamily: FONTS.medium, color: colors.text }}>{progressPct}%</Text>
             </View>
             <View style={{ height: 10, backgroundColor: colors.surfaceSecondary, borderRadius: 5, overflow: 'hidden' }}>
               <AnimatedFill
@@ -136,13 +137,13 @@ export default function AccountScreen({ answers, solvedIds, auth }: AccountScree
                 color={solvedCount >= 25 ? colors.success : solvedCount >= 15 ? colors.primaryDark : solvedCount > 0 ? colors.warning : colors.border}
               />
             </View>
-            <Text style={{ fontSize: 12, color: colors.textLight, marginTop: 8, fontFamily: FONTS.medium, fontWeight: '500' }}>
+            <Text style={{ fontSize: 12, color: colors.textLight, marginTop: 8, fontFamily: FONTS.medium }}>
               {solvedCount} из 30 задач решено
             </Text>
           </View>
 
           {/* Info rows */}
-          <Text style={{ fontSize: 14, fontFamily: FONTS.bold, fontWeight: '700', color: colors.textSecondary, marginTop: 8, marginBottom: 10, marginLeft: 4, textTransform: 'uppercase', letterSpacing: 0.6 }}>
+          <Text style={{ fontSize: 14, fontFamily: FONTS.medium, color: colors.textSecondary, marginTop: 8, marginBottom: 10, marginLeft: 4, textTransform: 'uppercase', letterSpacing: 0.6 }}>
             Информация
           </Text>
 
@@ -158,10 +159,10 @@ export default function AccountScreen({ answers, solvedIds, auth }: AccountScree
               elevation: 2,
             }}
           >
-            {auth && <InfoRow icon="👤" label="Пользователь" value={auth.username} />}
-            {target && <InfoRow icon="🎯" label="Целевая оценка" value={target} />}
-            <InfoRow icon="🔥" label="Бонусные очки" value={String(bonus)} />
-            <InfoRow icon="📝" label="Решено задач" value={`${solvedCount}/30`} last />
+            {auth && <InfoRow icon="user-rounded" label="Пользователь" value={auth.username} />}
+            {target && <InfoRow icon="graduation-cap" label="Целевая оценка" value={target} />}
+            <InfoRow icon="chart" label="Бонусные очки" value={String(bonus)} />
+            <InfoRow icon="pencil" label="Решено задач" value={`${solvedCount}/30`} last />
           </View>
 
           <View style={s.spacer} />
@@ -196,14 +197,14 @@ function StatCard({ label, value, sub, accent }: { label: string; value: string;
         elevation: 2,
       }}
     >
-      <Text style={{ fontSize: 12, color: colors.textSecondary, fontFamily: FONTS.medium, fontWeight: '600', marginBottom: 4 }}>{label}</Text>
-      <Text style={{ fontSize: 26, fontFamily: FONTS.bold, fontWeight: '700', color: colors.text, letterSpacing: -0.8 }}>{value}</Text>
-      {sub ? <Text style={{ fontSize: 11, color: colors.textLight, fontFamily: FONTS.medium, fontWeight: '500', marginTop: 2 }}>{sub}</Text> : null}
+      <Text style={{ fontSize: 12, color: colors.textSecondary, fontFamily: FONTS.medium, marginBottom: 4 }}>{label}</Text>
+      <Text style={{ fontSize: 26, fontFamily: FONTS.medium, color: colors.text, letterSpacing: -0.8 }}>{value}</Text>
+      {sub ? <Text style={{ fontSize: 11, color: colors.textLight, fontFamily: FONTS.medium, marginTop: 2 }}>{sub}</Text> : null}
     </View>
   );
 }
 
-function InfoRow({ icon, label, value, last }: { icon: string; label: string; value: string; last?: boolean }) {
+function InfoRow({ icon, label, value, last }: { icon: IconName; label: string; value: string; last?: boolean }) {
   return (
     <View
       style={{
@@ -215,9 +216,18 @@ function InfoRow({ icon, label, value, last }: { icon: string; label: string; va
         borderBottomColor: colors.borderLight,
       }}
     >
-      <Text style={{ fontSize: 20, marginRight: 14 }}>{icon}</Text>
-      <Text style={{ flex: 1, fontSize: 14, color: colors.textSecondary, fontFamily: FONTS.medium, fontWeight: '500' }}>{label}</Text>
-      <Text style={{ fontSize: 14, color: colors.text, fontFamily: FONTS.bold, fontWeight: '700' }}>{value}</Text>
+      <View
+        style={{
+          width: 32, height: 32, borderRadius: 10,
+          backgroundColor: colors.surfaceSecondary,
+          alignItems: 'center', justifyContent: 'center',
+          marginRight: 14,
+        }}
+      >
+        <Icon name={icon} size={16} color={colors.textSecondary} />
+      </View>
+      <Text style={{ flex: 1, fontSize: 14, color: colors.textSecondary, fontFamily: FONTS.medium }}>{label}</Text>
+      <Text style={{ fontSize: 14, color: colors.text, fontFamily: FONTS.medium }}>{value}</Text>
     </View>
   );
 }

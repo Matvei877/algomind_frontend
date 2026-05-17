@@ -20,7 +20,7 @@ export default function ProgressBar({ current, total }: ProgressBarProps) {
       <View style={{ flex: 1, height: 10, backgroundColor: colors.surface, borderRadius: 5, overflow: 'hidden' }}>
         <View style={{ width: `${pct}%` as any, height: '100%', backgroundColor: colors.primaryDark, borderRadius: 5 }} />
       </View>
-      <Text style={{ fontSize: 13, fontFamily: FONTS.bold, fontWeight: '700', color: colors.text }}>{current}/{total}</Text>
+      <Text style={{ fontSize: 13, fontFamily: FONTS.medium, color: colors.text }}>{current}/{total}</Text>
     </View>
   );
 }

@@ -6,6 +6,7 @@ import {
 import { StatusBar } from 'expo-status-bar';
 import s, { colors } from '../styles/theme';
 import { FONTS } from '../styles/fonts';
+import Icon from '../components/Icon';
 
 import { API } from '../services/apiBase';
 
@@ -67,13 +68,13 @@ export default function AuthScreen({ onAuth }: AuthScreenProps) {
             alignItems: 'center', justifyContent: 'center',
           }}
         >
-          <Text style={{ fontSize: 18, fontFamily: FONTS.bold, fontWeight: '700', color: colors.text }}>A</Text>
+          <Text style={{ fontSize: 18, fontFamily: FONTS.medium, color: colors.text }}>A</Text>
         </View>
-        <Text style={{ color: colors.white, fontSize: 18, fontFamily: FONTS.bold, fontWeight: '700' }}>AlgoMind</Text>
+        <Text style={{ color: colors.white, fontSize: 18, fontFamily: FONTS.medium }}>AlgoMind</Text>
       </View>
 
       <View style={{ marginVertical: isWide ? 0 : 28 }}>
-        <Text style={{ color: colors.white, fontSize: 30, fontFamily: FONTS.bold, fontWeight: '700', letterSpacing: -0.8, lineHeight: 36 }}>
+        <Text style={{ color: colors.white, fontSize: 30, fontFamily: FONTS.medium, letterSpacing: -0.8, lineHeight: 36 }}>
           {isLogin ? 'С возвращением!' : 'Привет!'}
         </Text>
         <Text style={{ color: 'rgba(255,255,255,0.65)', fontSize: 14, marginTop: 10, lineHeight: 20 }}>
@@ -83,12 +84,12 @@ export default function AuthScreen({ onAuth }: AuthScreenProps) {
         {isWide && (
           <View style={{ flexDirection: 'row', gap: 24, marginTop: 40 }}>
             <View>
-              <Text style={{ color: colors.primary, fontSize: 26, fontFamily: FONTS.bold, fontWeight: '700' }}>30+</Text>
-              <Text style={{ color: 'rgba(255,255,255,0.55)', fontSize: 12, fontFamily: FONTS.medium, fontWeight: '500' }}>задач</Text>
+              <Text style={{ color: colors.primary, fontSize: 26, fontFamily: FONTS.medium }}>30+</Text>
+              <Text style={{ color: 'rgba(255,255,255,0.55)', fontSize: 12, fontFamily: FONTS.medium }}>задач</Text>
             </View>
             <View>
-              <Text style={{ color: colors.primary, fontSize: 26, fontFamily: FONTS.bold, fontWeight: '700' }}>ИИ</Text>
-              <Text style={{ color: 'rgba(255,255,255,0.55)', fontSize: 12, fontFamily: FONTS.medium, fontWeight: '500' }}>помощник</Text>
+              <Text style={{ color: colors.primary, fontSize: 26, fontFamily: FONTS.medium }}>ИИ</Text>
+              <Text style={{ color: 'rgba(255,255,255,0.55)', fontSize: 12, fontFamily: FONTS.medium }}>помощник</Text>
             </View>
           </View>
         )}
@@ -100,14 +101,14 @@ export default function AuthScreen({ onAuth }: AuthScreenProps) {
 
   const Form = (
     <View style={{ flex: 1, padding: isWide ? 48 : 24, justifyContent: 'center' }}>
-      <Text style={{ fontSize: 26, fontFamily: FONTS.bold, fontWeight: '700', color: colors.text, letterSpacing: -0.5 }}>
+      <Text style={{ fontSize: 26, fontFamily: FONTS.medium, color: colors.text, letterSpacing: -0.5 }}>
         {isLogin ? 'Войти в аккаунт' : 'Создать аккаунт'}
       </Text>
       <Text style={{ fontSize: 14, color: colors.textLight, marginTop: 6, marginBottom: 24 }}>
         {isLogin ? 'Введите ваши данные для входа' : 'Заполните поля для регистрации'}
       </Text>
 
-      <Text style={{ fontSize: 13, fontFamily: FONTS.bold, fontWeight: '700', color: colors.text, marginBottom: 8 }}>Имя</Text>
+      <Text style={{ fontSize: 13, fontFamily: FONTS.medium, color: colors.text, marginBottom: 8 }}>Имя</Text>
       <TextInput
         style={[s.input, { marginTop: 0 }]}
         placeholder="username"
@@ -118,7 +119,7 @@ export default function AuthScreen({ onAuth }: AuthScreenProps) {
         autoCorrect={false}
       />
 
-      <Text style={{ fontSize: 13, fontFamily: FONTS.bold, fontWeight: '700', color: colors.text, marginTop: 18, marginBottom: 8 }}>Пароль</Text>
+      <Text style={{ fontSize: 13, fontFamily: FONTS.medium, color: colors.text, marginTop: 18, marginBottom: 8 }}>Пароль</Text>
       <TextInput
         style={[s.input, { marginTop: 0 }]}
         placeholder="Введите пароль"
@@ -142,12 +143,12 @@ export default function AuthScreen({ onAuth }: AuthScreenProps) {
               alignItems: 'center', justifyContent: 'center',
             }}
           >
-            {remember && <Text style={{ fontSize: 13, fontFamily: FONTS.bold, fontWeight: '700', color: colors.text }}>✓</Text>}
+            {remember && <Icon name="check" size={14} color={colors.text} />}
           </View>
-          <Text style={{ fontSize: 13, color: colors.textSecondary, fontFamily: FONTS.medium, fontWeight: '500' }}>Запомнить меня</Text>
+          <Text style={{ fontSize: 13, color: colors.textSecondary, fontFamily: FONTS.medium }}>Запомнить меня</Text>
         </TouchableOpacity>
         <TouchableOpacity>
-          <Text style={{ fontSize: 13, color: colors.primaryDark, fontFamily: FONTS.bold, fontWeight: '700' }}>Забыли пароль?</Text>
+          <Text style={{ fontSize: 13, color: colors.primaryDark, fontFamily: FONTS.medium }}>Забыли пароль?</Text>
         </TouchableOpacity>
       </View>
 
@@ -169,7 +170,7 @@ export default function AuthScreen({ onAuth }: AuthScreenProps) {
           {isLogin ? 'Нет аккаунта?' : 'Уже есть аккаунт?'}
         </Text>
         <TouchableOpacity onPress={() => setMode(isLogin ? 'register' : 'login')}>
-          <Text style={{ fontSize: 14, color: colors.primaryDark, fontFamily: FONTS.bold, fontWeight: '700' }}>
+          <Text style={{ fontSize: 14, color: colors.primaryDark, fontFamily: FONTS.medium }}>
             {isLogin ? 'Зарегистрироваться' : 'Войти'}
           </Text>
         </TouchableOpacity>
